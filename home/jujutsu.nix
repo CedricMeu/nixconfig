@@ -1,4 +1,4 @@
-{ useremail, ... }:
+{ ... }:
 {
   programs = {
     delta.enableJujutsuIntegration = true;
@@ -7,9 +7,9 @@
       enable = true;
 
       settings = {
-        user = {
-          email = useremail;
-          name = "cedric.meukens";
+        ui = {
+          conflict-marker-style = "git";
+          default-command = "log";
         };
       };
     };

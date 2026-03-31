@@ -1,6 +1,5 @@
 {
   lib,
-  useremail,
   ...
 }:
 {
@@ -68,10 +67,10 @@
       ];
 
       settings = {
-        user = {
-          name = "CedricMeu";
-          email = useremail;
-        };
+        # user = {
+        #   name = "CedricMeu";
+        #   email = useremail;
+        # };
 
         init.defaultBranch = "main";
         push.autoSetupRemote = true;

@@ -4,6 +4,7 @@
     # CLI tools
     edir
     ripgrep
+    yq-go
 
     # VCSs
     git
@@ -61,6 +62,7 @@
 
       "microsoft-teams"
       "microsoft-powerpoint"
+      "microsoft-word"
 
       "intellij-idea-ce"
       "tableplus"
