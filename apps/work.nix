@@ -8,7 +8,6 @@
 
     # VCSs
     git
-    sapling
     jujutsu
 
     # Misc
@@ -23,6 +22,9 @@
 
     # A java runtime
     zulu
+
+    # formatter for a while
+    typstyle
   ];
 
   homebrew = {
@@ -38,6 +40,7 @@
     taps = [
       "homebrew/services"
       "nikitabobko/tap"
+      "hewigovens/tap"
     ];
 
     brews = [
@@ -55,6 +58,7 @@
 
       "google-chrome"
       "firefox"
+      "firefox@developer-edition"
 
       "docker-desktop"
 
@@ -78,6 +82,8 @@
       "affinity"
 
       "lm-studio"
+
+      "jayjay"
     ];
 
     masApps = {
