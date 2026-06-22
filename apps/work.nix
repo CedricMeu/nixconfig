@@ -56,9 +56,9 @@
 
       "slack"
 
-      "google-chrome"
+      "brave-browser"
       "firefox"
-      "firefox@developer-edition"
+      "google-chrome"
 
       "docker-desktop"
 
