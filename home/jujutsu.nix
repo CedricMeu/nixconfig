@@ -19,6 +19,17 @@
         };
 
         aliases = {
+          nt = [
+            "new"
+            "trunk()"
+          ];
+          rt = [
+            "rebase"
+            "-s"
+            "@"
+            "-o"
+            "trunk()"
+          ];
           arc = [
             "util"
             "exec"
