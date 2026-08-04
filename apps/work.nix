@@ -19,12 +19,6 @@
     (pkgs.google-cloud-sdk.withExtraComponents [
       pkgs.google-cloud-sdk.components.gke-gcloud-auth-plugin
     ])
-
-    # A java runtime
-    zulu
-
-    # formatter for a while
-    typstyle
   ];
 
   homebrew = {
@@ -46,34 +40,24 @@
     brews = [
       "ideviceinstaller"
       "fastlane"
+      "graphviz"
     ];
 
     casks = [
       "logi-options+"
 
-      "vscodium"
       "android-studio"
 
       "slack"
 
       "brave-browser"
-      "firefox"
-      "google-chrome"
 
       "docker-desktop"
 
       "tailscale-app"
 
-      "microsoft-teams"
-      "microsoft-powerpoint"
-      "microsoft-word"
-
-      "intellij-idea-ce"
       "tableplus"
       "zed"
-
-      "zotero"
-      "affine"
 
       "minecraft"
 
@@ -83,7 +67,7 @@
 
       "lm-studio"
 
-      "jayjay"
+      "microsoft-word"
     ];
 
     masApps = {

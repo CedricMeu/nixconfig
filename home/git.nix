@@ -15,7 +15,8 @@
     difftastic = {
       enable = true;
       git.enable = true;
-      git.mode = "both";
+      # git.mode = "both";
+      git.diffToolMode = true;
     };
 
     delta = {

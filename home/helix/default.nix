@@ -60,7 +60,6 @@ in
       black
       dprint
       typstyle
-      nixfmt-rfc-style
       python312Packages.sqlparse
       gotools # For goimports
       rustfmt
