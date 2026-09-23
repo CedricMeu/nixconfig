@@ -10,6 +10,8 @@
     ./jujutsu.nix
     ./npm.nix
     ./nushell
+    ./opencode.nix
+    ./herdr.nix
     ./shell.nix
     ./starship.nix
     ./zsh.nix

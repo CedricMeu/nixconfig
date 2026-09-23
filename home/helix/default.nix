@@ -31,7 +31,6 @@ in
       vscode-langservers-extracted
 
       texlab
-      ltex-ls
       typos-lsp
 
       efm-langserver
@@ -242,10 +241,6 @@ in
         };
 
         clangd.command = "/usr/bin/clangd";
-
-        ltex = {
-          command = "ltex-ls";
-        };
 
         typos-lsp = {
           command = "typos-lsp";

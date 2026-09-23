@@ -4,14 +4,14 @@ mkdir ~/.cache/carapace
 carapace _carapace nushell | save --force ~/.cache/carapace/init.nu
 source ~/.cache/carapace/init.nu
 
-let carapace_completer = {|spans: list<string>|
-  carapace $spans.0 nushell ...$spans
+let carapace_completer = {|place|
+  carapace $place.command.0 nushell ...$place.command
   | from json
   | if ($in | default [] | where value =~ '^-.*ERR$' | is-empty) { $in } else { null }
 }
 
-let fish_completer = {|spans|
-  fish --command $"complete '--do-complete=($spans | str replace --all "'" "\\'" | str join ' ')'"
+let fish_completer = {|place|
+  fish --command $"complete '--do-complete=($place.command | str replace --all "'" "\\'" | str join ' ')'"
   | from tsv --flexible --noheaders --no-infer
   | rename value description
   | update value {|row|
@@ -23,32 +23,15 @@ let fish_completer = {|spans|
     } else {$value}
   }
 }
-let zoxide_completer = {|spans|
-  $spans | skip 1 | zoxide query -l ...$in | lines | where {|x| $x != $env.PWD}
-}
 
-let external_completer = {|spans|
-  let expanded_alias = scope aliases
-  | where name == $spans.0
-  | get -o 0.expansion
-
-  let spans = if $expanded_alias != null {
-    $spans
-    | skip 1
-    | prepend ($expanded_alias | split row ' ' | take 1)
-  } else {
-    $spans
-  }
-
-  match $spans.0 {
+let external_completer = {|place|
+  match $place.command.0 {
     # carapace completions are incorrect for nu
     nu => $fish_completer
     # fish completes commits and branch names in a nicer way
     git => $fish_completer
-    # Zoxide needs it's own completer too
-    __zoxide_z | __zoxide_zi | z | zi => $zoxide_completer
     _ => $carapace_completer
-  } | do $in $spans
+  } | do $in $place
 }
 
 $env.config.color_config = {
@@ -118,18 +101,15 @@ $env.config.color_config = {
   shape_raw_string: light_purple
 }
 
-$env.config = {
-  show_banner: false
-  buffer_editor: ( $env.EDITOR | split row ' ' )
-  completions: {
+$env.config.show_banner = false
+$env.config.buffer_editor = ($env.EDITOR | split row ' ')
+$env.config.completions = {
   algorithm: 'fuzzy'
-    external: {
-      enable: true
-      completer: $external_completer
-    }
+  external: {
+    enable: true
+    completer: $external_completer
   }
 }
-
 
 use std/dirs *
 

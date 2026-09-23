@@ -1,24 +1,33 @@
 { pkgs, ... }:
 {
-  environment.systemPackages = with pkgs; [
+  environment.systemPackages = [
     # CLI tools
-    edir
-    ripgrep
-    yq-go
+    pkgs.ripgrep
+    pkgs.yq-go
 
     # VCSs
-    git
-    jujutsu
+    pkgs.git
+    pkgs.jujutsu
 
     # Misc
-    comma
-    wget
-    jj-starship
+    pkgs.wget
+    pkgs.jj-starship
+    pkgs.ideviceinstaller
+    pkgs.fastlane
+    pkgs.graphviz
 
     # Some google stuff
     (pkgs.google-cloud-sdk.withExtraComponents [
       pkgs.google-cloud-sdk.components.gke-gcloud-auth-plugin
     ])
+
+    # LLM stuff
+    # All these are derived through the sandbox overlays.
+    pkgs.sandbox
+    pkgs.pi
+    pkgs.codex
+    pkgs.opencode
+    pkgs.claude-code
   ];
 
   homebrew = {
@@ -32,15 +41,19 @@
     };
 
     taps = [
-      "homebrew/services"
-      "nikitabobko/tap"
-      "hewigovens/tap"
+      {
+        name = "nikitabobko/tap";
+        trusted = true;
+      }
+      {
+        name = "hewigovens/tap";
+        trusted = true;
+      }
     ];
 
     brews = [
-      "ideviceinstaller"
-      "fastlane"
-      "graphviz"
+      "sane-backends"
+      "libgphoto2"
     ];
 
     casks = [
@@ -59,19 +72,14 @@
       "tableplus"
       "zed"
 
-      "minecraft"
-
       "aerospace"
 
       "affinity"
-
-      "lm-studio"
-
-      "microsoft-word"
     ];
 
     masApps = {
       Xcode = 497799835;
+      Amphetamine = 937984704;
     };
   };
 }

@@ -1,6 +1,6 @@
 {
-  pkgs,
   lib,
+  sandbox,
   ...
 }:
 {
@@ -10,7 +10,10 @@
     allowAliases = true;
   };
 
-  nixpkgs.overlays = [ ];
+  nixpkgs.overlays = [
+    sandbox.overlays.default
+    sandbox.overlays.agents
+  ];
 
   # Manage the nix installation our selves.
   nix = {

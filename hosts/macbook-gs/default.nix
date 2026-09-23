@@ -1,10 +1,9 @@
-{
+inputs@{
   self,
-  inputs,
-  home-manager,
-  darwin,
   username,
   useremail,
+  darwin,
+  home-manager,
   ...
 }:
 let
@@ -32,6 +31,7 @@ in
         home-manager.useUserPackages = true;
         home-manager.extraSpecialArgs = specialArgs;
         home-manager.users.${username} = import ../../home;
+        home-manager.backupFileExtension = "bkp";
       }
     ];
   };

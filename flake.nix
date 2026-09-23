@@ -2,18 +2,19 @@
   description = "Nix for macOS configuration";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-26.05-darwin";
-    # nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    # nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-26.05-darwin";
+    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    # nixpkgs.url = "github:nixos/nixpkgs/df2eb5d3be61de6b883f7d6c377b859865b8e59d";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
-      # url = "github:nix-community/home-manager/master";
+      # url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     darwin = {
-      url = "github:lnl7/nix-darwin/nix-darwin-26.05";
-      # url = "github:lnl7/nix-darwin/master";
+      # url = "github:lnl7/nix-darwin/nix-darwin-26.05";
+      url = "github:lnl7/nix-darwin/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -25,6 +26,10 @@
       url = "github:numtide/devshell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    sandbox = {
+      url = "git+ssh://git@phabricator.guardsquare.com:2222/diffusion/194/llm-tools.git?dir=sandbox";
+    };
   };
 
   outputs =
@@ -33,8 +38,6 @@
       nixpkgs,
       flake-utils,
       devshell,
-      home-manager,
-      darwin,
       ...
     }:
     flake-utils.lib.eachDefaultSystem (
@@ -79,6 +82,7 @@
               command = "
                 sudo nix profile wipe-history --profile /nix/var/nix/profiles/system
                 sudo nix store gc
+                sudo nix-collect-garbage -d
               ";
             }
             {
@@ -92,17 +96,11 @@
     )
     // {
       darwinConfigurations = (
-        import ./hosts/macbook-gs {
-          inherit
-            self
-            inputs
-            nixpkgs
-            home-manager
-            darwin
-            ;
+        import ./hosts/macbook-gs (inputs // {
+          inherit self;
           username = "cedric.meukens";
           useremail = "cedric.meukens@guardsquare.com";
-        }
+        })
       );
     };
 }
