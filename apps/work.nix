@@ -75,6 +75,8 @@
       "aerospace"
 
       "affinity"
+
+      "ghostty"
     ];
 
     masApps = {

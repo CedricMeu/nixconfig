@@ -6,6 +6,7 @@
     ./aerospace.nix
     ./direnv.nix
     ./git.nix
+    ./ghostty.nix
     ./helix
     ./jujutsu.nix
     ./npm.nix

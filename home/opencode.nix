@@ -4,11 +4,16 @@
     enable = true;
 
     tui = {
-      theme = "github";
+      theme = "one-dark";
+      mode = "light";
+      prompt.paste = "full";
+      session = {
+        sidebar = "hide";
+      };
     };
 
     settings = {
-      # plugin = ["@plannotator/opencode@latest"];
+      plugin = ["@plannotator/opencode@latest"];
     };
   };
 }
