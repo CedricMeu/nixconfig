@@ -128,11 +128,11 @@
       },
       "locked": {
         "dir": "sandbox",
-        "lastModified": 1795084130,
-        "narHash": "sha256-kopmaB3WRqBHXjHqeXJSJTU8jH/oDIwR1FD6euMDNtk=",
+        "lastModified": 1796635363,
+        "narHash": "sha256-QrH8AK/KvpMU+pGSIZCBD/qd2zs/ScLXOKv32fnZZEw=",
         "ref": "refs/heads/master",
-        "rev": "d55118f9f968205d1bfeacee6940b5cb331b9329",
-        "revCount": 234,
+        "rev": "28ccceb14d177d6d51f3a0577d725e3f7bc334fa",
+        "revCount": 263,
         "type": "git",
         "url": "ssh://git@phabricator.guardsquare.com:2222/diffusion/194/llm-tools.git"
       },

@@ -6,13 +6,13 @@
     ./aerospace.nix
     ./direnv.nix
     ./git.nix
-    ./ghostty.nix
+    # ./ghostty.nix
     ./helix
     ./jujutsu.nix
     ./npm.nix
     ./nushell
     ./opencode.nix
-    ./herdr.nix
+    # ./herdr.nix
     ./shell.nix
     ./starship.nix
     ./zsh.nix

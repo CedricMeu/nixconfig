@@ -13,7 +13,7 @@
     };
 
     settings = {
-      plugin = ["@plannotator/opencode@latest"];
+      plugins = ["@plannotator/opencode@latest"];
     };
   };
 }

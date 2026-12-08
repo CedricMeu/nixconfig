@@ -15,11 +15,14 @@
     pkgs.ideviceinstaller
     pkgs.fastlane
     pkgs.graphviz
+    pkgs.glow
 
     # Some google stuff
     (pkgs.google-cloud-sdk.withExtraComponents [
       pkgs.google-cloud-sdk.components.gke-gcloud-auth-plugin
     ])
+
+    pkgs.skills
 
     # LLM stuff
     # All these are derived through the sandbox overlays.
@@ -76,7 +79,7 @@
 
       "affinity"
 
-      "ghostty"
+      # "ghostty"
     ];
 
     masApps = {
