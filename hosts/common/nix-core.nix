@@ -1,6 +1,7 @@
 {
   lib,
   sandbox,
+  arc-overlay,
   ...
 }:
 {
@@ -11,6 +12,7 @@
   };
 
   nixpkgs.overlays = [
+    arc-overlay.overlays.default
     sandbox.overlays.default
     sandbox.overlays.agents
   ];

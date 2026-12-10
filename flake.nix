@@ -30,6 +30,14 @@
     sandbox = {
       url = "git+ssh://git@phabricator.guardsquare.com:2222/diffusion/194/llm-tools.git?dir=sandbox";
     };
+
+    arc-overlay = {
+      url = "git+ssh://git@phabricator.guardsquare.com:2222/source/arcanist.git?shallow=1";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-utils.follows = "flake-utils";
+      };
+    };
   };
 
   outputs =

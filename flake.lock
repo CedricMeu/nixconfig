@@ -1,5 +1,29 @@
 {
   "nodes": {
+    "arc-overlay": {
+      "inputs": {
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796135249,
+        "narHash": "sha256-QqpEFnr9jJZqNhFed5jilytSk9fcnA3euQYQ0Z3rcNI=",
+        "ref": "refs/heads/master",
+        "rev": "ad483945169fb8241bd676cdfebac3cd9951b0b7",
+        "shallow": true,
+        "type": "git",
+        "url": "ssh://git@phabricator.guardsquare.com:2222/source/arcanist.git"
+      },
+      "original": {
+        "shallow": true,
+        "type": "git",
+        "url": "ssh://git@phabricator.guardsquare.com:2222/source/arcanist.git"
+      }
+    },
     "darwin": {
       "inputs": {
         "nixpkgs": [
@@ -114,6 +138,7 @@
     },
     "root": {
       "inputs": {
+        "arc-overlay": "arc-overlay",
         "darwin": "darwin",
         "devshell": "devshell",
         "flake-utils": "flake-utils",

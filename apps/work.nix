@@ -31,6 +31,8 @@
     pkgs.codex
     pkgs.opencode
     pkgs.claude-code
+
+    pkgs.arcanist
   ];
 
   homebrew = {
