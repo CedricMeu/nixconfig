@@ -17,15 +17,18 @@
     sandbox.overlays.agents
   ];
 
-  # Manage the nix installation our selves.
   nix = {
-    enable = false;
+    enable = false; # Deteriminate nix is in charge
 
-    # do garbage collection weekly to keep disk usage low
+    # do garbage collection daily to keep disk usage low
+    # Disabled: Deteriminate nix is in charge
     gc = {
-      automatic = lib.mkDefault false;
-      options = lib.mkDefault "--delete-older-than 7d";
+      automatic = false;
+      interval = { Weekday = 1; Hour = 0; Minute = 0; };
+      options = "--delete-older-than 7d";
     };
+
+    optimise.automatic = false; # Disabled: Deteriminate nix is in charge
 
     settings = {
       substituters = [

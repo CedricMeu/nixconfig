@@ -91,6 +91,7 @@
                 sudo nix profile wipe-history --profile /nix/var/nix/profiles/system
                 sudo nix store gc
                 sudo nix-collect-garbage -d
+                sudo nix-store --optimise
               ";
             }
             {
