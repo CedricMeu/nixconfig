@@ -19,6 +19,12 @@ in
     inherit system specialArgs;
 
     modules = [
+      inputs.determinate.darwinModules.default
+      ({ ... }: {
+        # Enable the Determinate Nix module
+        determinateNix.enable = true;
+      })
+
       ../common
       ../common/darwin
       ./system.nix

@@ -3,7 +3,7 @@
 {
   # import sub modules
   imports = [
-    ./aerospace.nix
+    # ./aerospace.nix
     ./direnv.nix
     ./git.nix
     # ./ghostty.nix

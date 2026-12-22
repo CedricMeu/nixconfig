@@ -77,7 +77,7 @@
       "tableplus"
       "zed"
 
-      "aerospace"
+      # "aerospace"
 
       "affinity"
 
